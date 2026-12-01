@@ -3,6 +3,7 @@ Allow: /
 Disallow: /dashboard
 Disallow: /admin
 Disallow: /api/
+Disallow: /go/
 
 Sitemap: https://hedgepick.com/sitemap.xml
 Sitemap: https://hedgepick.com/sitemap-analysis.xml
