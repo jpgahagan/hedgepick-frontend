@@ -135,6 +135,12 @@ textarea.inp{resize:vertical;min-height:70px;margin-top:8px;line-height:1.45}
 .ires .up{display:inline-block;margin-top:8px;font-size:var(--sm);font-weight:500;cursor:pointer;color:var(--blue-2)}
 .fnote{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:var(--xs);color:var(--t3)}
 .fnote a{color:var(--t1);text-decoration:none;border-bottom:1px solid var(--line-3)}
+.pdf-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:11px 14px;border-radius:var(--r2);background:rgba(91,147,245,.08);border:1px solid rgba(91,147,245,.28);color:var(--t1);text-decoration:none;transition:background .15s,border-color .15s}
+.pdf-bar:hover{background:rgba(91,147,245,.14);border-color:rgba(91,147,245,.5)}
+.pdf-bar-l{display:flex;flex-direction:column;gap:2px}
+.pdf-bar-t{font-size:var(--sm);font-weight:600;color:var(--t1)}
+.pdf-bar-s{font-size:var(--xs);color:var(--t2)}
+.pdf-bar-a{font-size:var(--xs);font-weight:600;color:#7cb0ff;white-space:nowrap}
 
 .stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:28px;border-top:1px solid var(--line)}
 .stats div{padding:16px 0 0}
@@ -511,6 +517,13 @@ textarea.inp{resize:vertical;min-height:70px;margin-top:8px;line-height:1.45}
           <p id="it"></p>
           <span class="up" onclick="openPricingModal()">See what Pro and Trader add →</span>
         </div>
+        <a class="pdf-bar" href="/sample-report-ko.pdf" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','sample_pdf_click',{location:'hero'})">
+          <span class="pdf-bar-l">
+            <span class="pdf-bar-t">See what the full report looks like</span>
+            <span class="pdf-bar-s">Full 9-page Coca-Cola (KO) PDF · Opens instantly · No email required</span>
+          </span>
+          <span class="pdf-bar-a">Open PDF ↗</span>
+        </a>
         <div class="fnote"><span>3 free debates · No card · Report in about 15 minutes</span><a href="/sample">See a sample dashboard →</a></div>
       </div>
       <div class="stats" id="stats">
