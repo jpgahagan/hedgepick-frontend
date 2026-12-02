@@ -17,5 +17,6 @@
 /proof/research          https://web-production-45241.up.railway.app/proof/research          200
 /api/track-record/ledger https://web-production-45241.up.railway.app/api/track-record/ledger 200
 /admin                   https://web-production-45241.up.railway.app/admin                   200
+/api/track               https://web-production-45241.up.railway.app/api/track               200
 /api/admin/*             https://web-production-45241.up.railway.app/api/admin/:splat        200
 /go/*                    https://web-production-45241.up.railway.app/go/:splat              200
