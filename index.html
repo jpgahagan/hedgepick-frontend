@@ -960,8 +960,11 @@ function showDebate(i){
   document.getElementById('tmLink').href=a.url;
   document.querySelectorAll('#tmTabs .tab').forEach(function(t,j){t.classList.toggle('on',j===i);t.setAttribute('aria-selected',j===i)});
 }
+// Live debates, retried if the server is briefly unreachable.
+function loadDebates(n){
 fetch(API+'/api/public-analyses').then(function(r){return r.ok?r.json():null}).then(function(d){
-  if(!d||!d.analyses||!d.analyses.length)return;
+  if(!d||!d.analyses||!d.analyses.length)throw new Error('no data');
+  window.HP_LIVE=d.analyses;
   LIVE=d.analyses.slice(0,6);
   if(window.HERO_ENG&&HERO_ENG.load)HERO_ENG.load(d.analyses);
   var tp=document.getElementById('tape');if(tp){var row=d.analyses.slice(0,12).map(function(a){return '<a href="'+esc(a.url)+'"><span class="t">'+esc(a.ticker)+'</span><span class="vb '+esc(a.verdict)+'">'+esc(a.verdict)+'</span><span>'+esc(money(a.price))+'</span><span class="d">'+esc(shortDate(a.date))+'</span></a>'}).join('');tp.innerHTML=row+row;}
@@ -979,7 +982,9 @@ fetch(API+'/api/public-analyses').then(function(r){return r.ok?r.json():null}).t
   document.getElementById('rbDate').textContent='Last run '+shortDate(latest);
   document.getElementById('rbCount').textContent=today.length+' debates';
   document.getElementById('rbMix').textContent=c.BUY+' BUY · '+c.HOLD+' HOLD · '+c.SELL+' SELL';
-}).catch(function(){});
+}).catch(function(){if(!window.HP_LIVE&&n<5)setTimeout(function(){loadDebates(n+1)},5000*Math.pow(2,n))});
+}
+loadDebates(0);
 
 function fillSample(t,th){
   document.getElementById('tin').value=t;
@@ -1143,7 +1148,8 @@ fetch(API+'/api/track-record').then(function(r){return r.ok?r.json():null}).then
 }).catch(function(){});})();
 </script>
 <script>fetch("https://web-production-45241.up.railway.app/api/founding-seats").then(r=>r.json()).then(d=>{var el=document.getElementById("fdSeatsLeft");if(el&&d&&typeof d.remaining==="number")el.textContent=d.remaining;}).catch(()=>{});</script>
-<script src="/assets/engine.js?v=5"></script>
+<script src="/assets/debates-fallback.js?v=1"></script>
+<script src="/assets/engine.js?v=6"></script>
 <script>
 (function(){
   var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1170,6 +1176,8 @@ fetch(API+'/api/track-record').then(function(r){return r.ok?r.json():null}).then
   // Engines
   window.HERO_ENG=HPEngine.mount(document.getElementById('engHero'),{mode:'auto'});
   HERO_ENG.setStage(1);
+  if(window.HP_LIVE)HERO_ENG.load(window.HP_LIVE);
+  else setTimeout(function(){if(!window.HP_LIVE&&window.HP_FALLBACK)HERO_ENG.load(window.HP_FALLBACK)},4000);
   var flow=HPEngine.mount(document.getElementById('engFlow'),{mode:'manual'});
   flow.setStage(1);
   var steps=document.querySelectorAll('.fs');

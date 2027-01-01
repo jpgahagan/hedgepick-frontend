@@ -184,8 +184,13 @@
     if(nx)nx.addEventListener('click',function(){paused=false;if(pb){pb.textContent='Pause';pb.setAttribute('aria-pressed','false')}play(idx+1);if(window.gtag)gtag('event','engine_next')});
     if(dt)dt.addEventListener('click',function(e){var b=e.target.closest('button');if(b)play(+b.dataset.i)});
     if(pb)pb.addEventListener('click',function(){paused=!paused;pb.textContent=paused?'Play':'Pause';pb.setAttribute('aria-pressed',paused);if(paused)clearT();else advance()});
-    api.onVis=function(v,was){if(held)return;if(!v&&running){final()}else if(v&&!was&&!paused&&DATA.length){play(idx+1)}};
-    document.addEventListener('visibilitychange',function(){if(document.hidden&&running&&!held)final()});
+    var onscreen=true;
+    api.onVis=function(v,was){onscreen=v;if(held||document.hidden)return;if(!v&&running){final()}else if(v&&!was&&!paused&&DATA.length){play(idx+1)}};
+    // Browsers freeze background tabs: park on the ruling, then restart when the tab is back.
+    document.addEventListener('visibilitychange',function(){
+      if(document.hidden){if(held)endHold();if(running)final();else clearT()}
+      else if(!paused&&onscreen&&DATA.length)play(idx+1);
+    });
     api.load=function(list){
       var ok=(list||[]).filter(function(a){return a.bull_excerpt&&a.bear_excerpt&&a.verdict});
       if(!ok.length)return;var seen={},lead=[],rest=[];
